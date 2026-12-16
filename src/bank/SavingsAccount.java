@@ -4,8 +4,8 @@ public class SavingsAccount extends Account {
 	private double interestRate;
 	private int withdrawals;
 	
-	public SavingsAccount(String name, int ssn, double balance) {
-		super(name, ssn, balance);
+	public SavingsAccount(String name, int pin, double balance) {
+		super(name, pin, balance);
 		setInterestRate(0.01);
 		withdrawals = 0;
 	}

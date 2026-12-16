@@ -9,12 +9,49 @@ public class Bank {
 		accounts = new ArrayList<Account>();
 	}
 	
-	public void makeAccount(String name, int ssn) {
-		makeAccount(name, ssn, 0);
+	public void makeAccount(String name, int pin, double balance, String type) {
+		Account account;
+		boolean valid = true; // Used instead of else-if so that multiple exceptions can be checked
+		
+		// Check name input
+		if (name == null) {
+			valid = false;
+			throw new IllegalArgumentException("\nName is null.");
+		}
+		// Check pin input
+		if (pin < 1000 || pin > 9999) {
+			valid = false;
+			throw new IllegalArgumentException("\n[" + pin + "] is not 4 digits.");
+		}
+		// Check balance input
+		if (balance < 20) {
+			valid = false;
+			throw new IllegalArgumentException("Minimum balance is $20.");
+		}
+		if (valid) {
+			// Check type input
+			switch (type) {
+			case "checking":
+				account = new CheckingAccount(name, pin, balance);
+				break;
+			case "savings":
+				account = new SavingsAccount(name, pin, balance);
+				break;
+			case "cd":
+				account = new CertificateOfDeposit(name, pin, balance);
+				break;
+			default:
+				throw new IllegalArgumentException("[" + type + "] is not a valid account type.");
+			}
+			accounts.add(account);
+		}
 	}
 	
-	public void makeAccount(String name, int ssn, double balance) {
-		Account account = new Account(name, ssn, balance);
-		accounts.add(account);
+	public String toString() {
+		String string = "————— Bank —————";
+		for (Account account : accounts) {
+			string += account.toString() + "\n";
+		}
+		return string;
 	}
 }

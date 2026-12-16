@@ -2,7 +2,7 @@ package bank;
 
 public interface AccountInterface {
 	String getName();
-	int getSSN();
+	int getPin();
 	int getTime();
 	double getBalance();
 	
