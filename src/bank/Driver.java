@@ -66,7 +66,7 @@ public class Driver {
 				System.out.println("Welcome to the bank! How can we help you?\n"
 						+ "[1] Open new account\n"
 						+ "[2] Access existing account\n"
-						+ "[3] Exit");
+						+ "[3] Pass time");
 				System.out.print(": ");
 				input = scanner.nextLine();	
 				System.out.println();
@@ -178,9 +178,11 @@ public class Driver {
 					System.out.println("Thank you. Returning to menu...\n");
 					break;
 				
-				case "3": // INPUT: Exit
-					System.out.println("Thank you. Goodbye.\n");
-					exit = true;
+				case "3": // INPUT: Pass time
+					System.out.print("How many months do you want to pass?\n");
+					int months = inputValidInt(scanner);
+					bank.passTime(months);
+					System.out.println("Thank you. Returning to menu...\n");
 					break;
 				
 				default: // INPUT: Invalid

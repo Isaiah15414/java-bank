@@ -29,8 +29,16 @@ public class Account implements AccountInterface {
 		return timeOpened; 
 	}
 	
+	public void setTime(int months) {
+		timeOpened = months;
+	}
+	
 	public double getBalance() { 
 		return balance; 
+	}
+	
+	public void setBalance(double balance) {
+		this.balance = balance;
 	}
 	
 	public boolean deposit(double value) {
@@ -71,5 +79,13 @@ public class Account implements AccountInterface {
 		}
 		balance -= value;
 		return true;
+	}
+	
+	public void passTime(int months) {
+		if (months <= 0) {
+			System.out.println("Months must be greater than 0.");
+		} else {
+			timeOpened += months;
+		}
 	}
 }

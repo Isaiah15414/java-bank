@@ -69,6 +69,22 @@ public class Bank {
 		return null;
  	}
 	
+	public boolean passTime(int months) {
+		return passTimeAux(months, accounts, 0);
+	}
+	
+	private boolean passTimeAux(int months, ArrayList<Account> accounts, int index) {
+		if (months <= 0) {
+			return false;
+		}
+		if (index >= accounts.size()) {
+			return true;
+		}
+		Account account = accounts.get(index);
+		account.passTime(months);
+		return passTimeAux(months, accounts, index + 1);
+	}
+	
 	public String toString() {
 		String string = "————— Bank —————";
 		for (Account account : accounts) {
