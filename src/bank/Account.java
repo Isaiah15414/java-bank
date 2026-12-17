@@ -1,5 +1,9 @@
 package bank;
 
+import java.util.Scanner;
+import java.io.File;
+import java.io.IOException;
+
 public class Account implements AccountInterface {
 	private String name;
 	private int pin, timeOpened;	
@@ -42,8 +46,22 @@ public class Account implements AccountInterface {
 		return true;
 	}
 
-	public boolean deposit(String checkFile) {
-		return false;
+	public boolean deposit(String file) {
+		try (Scanner checkReader = new Scanner(new File(file))) {
+			String name = checkReader.nextLine();
+			if (!name.equalsIgnoreCase(getName())) {
+				System.out.println("Check owner does not match account holder.");
+				return false;
+			}
+			if (!checkReader.hasNextDouble()) {
+				System.out.println("Check lacks deposit amount.");
+				return false;
+			}
+			return deposit(checkReader.nextDouble());
+		} catch (IOException e) {
+			System.err.println("Check not found.");
+			return false;
+		}
 	}
 
 	public boolean withdraw(double value) {

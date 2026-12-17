@@ -147,13 +147,27 @@ public class Driver {
 						while (!activeAccount.withdraw(withdrawal));
 						System.out.println("Your account has $" + activeAccount.getBalance() + " remaining.");
 					} else if (input.equals("8")) {
-						double deposit;
-						do  {
-							System.out.println("How much money would you like to deposit?");
-							deposit = inputValidDouble(scanner);
+						System.out.print("Would you like to deposit a check? [y/N]\n: ");
+						input = scanner.nextLine();
+						if (input.equals("y")) {
+							System.out.println("Enter the check file path. (try 'check.txt')\n: ");
+							input = scanner.nextLine();
+							if (activeAccount.deposit(input)) {
+								System.out.println("Your account now has $" + activeAccount.getBalance() + ".");
+							} else {
+								System.out.println("Returning to menu...\n");
+								break;
+							}
+						} else {
+							System.out.println("Skipping check deposit...");
+							double deposit;
+							do {
+								System.out.println("How much money would you like to deposit?");
+								deposit = inputValidDouble(scanner);
+							}
+							while (!activeAccount.deposit(deposit));
+							System.out.println("Your account now has $" + activeAccount.getBalance() + ".");
 						}
-						while (!activeAccount.deposit(deposit));
-						System.out.println("Your account now has $" + activeAccount.getBalance() + ".");
 					} else if (input.equals("9")) {
 						System.out.println("Your account has $" + activeAccount.getBalance() + " total.");
 					} else {

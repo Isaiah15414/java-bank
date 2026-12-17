@@ -7,6 +7,6 @@ public interface AccountInterface {
 	double getBalance();
 	
 	boolean deposit(double value);
-	boolean deposit(String checkFile);
+	boolean deposit(String file);
 	boolean withdraw(double value);
 }
