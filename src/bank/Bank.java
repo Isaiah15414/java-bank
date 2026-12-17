@@ -86,7 +86,7 @@ public class Bank {
 	}
 	
 	public String toString() {
-		String string = "————— Bank —————";
+		String string = "————— Bank —————\n";
 		for (Account account : accounts) {
 			string += account.toString() + "\n";
 		}

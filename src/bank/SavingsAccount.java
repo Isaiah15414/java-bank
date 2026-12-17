@@ -52,18 +52,14 @@ public class SavingsAccount extends Account {
 	@Override
 	public void passTime(int months) {
 		super.passTime(months);
-		double increase = getBalance() * getInterestRate() * months;
-		if (increase > 0) {
-			setBalance(getBalance() + increase);
+		double interest = getBalance() * getInterestRate() * months;
+		if (interest > 0) {
+			setBalance(getBalance() + interest);
 			System.out.println(""
 					+ "Over " + months + " month(s), "
 					+ "your balance of " + getName() + " [" + getPin() + "] "
 					+ "increased to $" + getBalance() + "!");
 		}
 		setWithdrawals(0);
-	}
-	
-	public String toString() {
-		return "";
 	}
 }

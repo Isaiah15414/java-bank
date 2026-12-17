@@ -32,8 +32,4 @@ public class CertificateOfDeposit extends SavingsAccount {
 			setWithdrawals(currentWithdrawals);
 		}
 	}
-	
-	public String toString() {
-		return "";
-	}
 }

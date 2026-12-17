@@ -88,4 +88,8 @@ public class Account implements AccountInterface {
 			timeOpened += months;
 		}
 	}
+	
+	public String toString() {
+		return getClass().getSimpleName() + ": " + getName() + "\tOpened " + getTime() + " months ago"; 
+	}
 }

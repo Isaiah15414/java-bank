@@ -186,7 +186,8 @@ public class Driver {
 					break;
 				
 				default: // INPUT: Invalid
-					System.out.println("Try again.\n");
+					System.out.println("Thank you for using the bank.\n");
+					exit = true;
 					break;
 				}
 			} catch (IllegalArgumentException e) {
@@ -194,6 +195,7 @@ public class Driver {
 			}
 		}
 		
+		System.out.println(bank);
 		scanner.close();
 	}
 }
