@@ -5,6 +5,7 @@ public class CertificateOfDeposit extends SavingsAccount {
 	
 	public CertificateOfDeposit(String name, int pin, double balance) {
 		super(name, pin, balance);
+		setWithdrawalFee(5);
 		setInterestRate(0.05);
 		setWithdrawalLimit(1);
 		termLength = 6;

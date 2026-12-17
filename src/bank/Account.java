@@ -13,7 +13,7 @@ public class Account implements AccountInterface {
 		this.name = name;
 		this.pin = pin;
 		this.balance = balance;
-		withdrawalFee = 5;
+		setWithdrawalFee(5);
 		timeOpened = 0;
 	}
 	
@@ -39,6 +39,14 @@ public class Account implements AccountInterface {
 	
 	public void setBalance(double balance) {
 		this.balance = balance;
+	}
+	
+	public double getWithdrawalFee() {
+		return withdrawalFee;
+	}
+	
+	public void setWithdrawalFee(double withdrawalFee) {
+		this.withdrawalFee = withdrawalFee;
 	}
 	
 	public boolean deposit(double value) {
@@ -77,7 +85,7 @@ public class Account implements AccountInterface {
 			System.out.println("Account lacks sufficient funds.");
 			return false;
 		}
-		balance -= value;
+		balance -= value + getWithdrawalFee();
 		return true;
 	}
 	
@@ -90,6 +98,6 @@ public class Account implements AccountInterface {
 	}
 	
 	public String toString() {
-		return getClass().getSimpleName() + ": " + getName() + "\tOpened " + getTime() + " months ago"; 
+		return getName() + "\tOpened " + getTime() + " months ago"; 
 	}
 }

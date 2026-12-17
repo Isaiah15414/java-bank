@@ -8,6 +8,7 @@ public class SavingsAccount extends Account {
 	public SavingsAccount(String name, int pin, double balance) {
 		super(name, pin, balance);
 		setInterestRate(0.01);
+		setWithdrawalFee(3);
 		withdrawals = 0;
 		withdrawalLimit = 5;
 	}
@@ -61,5 +62,9 @@ public class SavingsAccount extends Account {
 					+ "increased to $" + getBalance() + "!");
 		}
 		setWithdrawals(0);
+	}
+	
+	public String toString() {
+		return "Savings: " + super.toString();
 	}
 }
