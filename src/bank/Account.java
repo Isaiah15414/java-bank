@@ -29,19 +29,29 @@ public class Account implements AccountInterface {
 		return balance; 
 	}
 	
-	public double deposit(double value) {
-		return 0;
+	public boolean deposit(double value) {
+		if (value < 20) {
+			System.out.println("Value below minimum deposit of $20.");
+			return false;
+		}
+		if (value > 1000) {
+			System.out.println("Value above maximum deposit of $1000");
+			return false;
+		}
+		balance += value;
+		return true;
 	}
 
-	public double deposit(int pin, double value) {
-		return 0;
+	public boolean deposit(String checkFile) {
+		return false;
 	}
 
-	public double deposit(String checkFile) {
-		return 0;
-	}
-
-	public double withdraw(double value) {
-		return 0;
+	public boolean withdraw(double value) {
+		if (balance < value) {
+			System.out.println("Account lacks sufficient funds.");
+			return false;
+		}
+		balance -= value;
+		return true;
 	}
 }

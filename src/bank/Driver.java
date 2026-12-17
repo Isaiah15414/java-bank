@@ -132,19 +132,30 @@ public class Driver {
 					}
 					
 					// Withdraw or deposit money
-					System.out.println("What would you like to do?\n"
+					System.out.println("Hello '" + activeAccount.getName() + "'! What would you like to do?\n"
 							+ "[7] Withdraw\n"
-							+ "[8] Deposit");
+							+ "[8] Deposit\n"
+							+ "[9] See balance");
 					System.out.print(": ");
 					input = scanner.nextLine();
 					if (input.equals("7")) {
-						System.out.println("How much money would you like to withdraw?");
-						double withdrawal = inputValidDouble(scanner);
-						activeAccount.withdraw(withdrawal);
+						double withdrawal;
+						do  {
+							System.out.println("How much money would you like to withdraw?");
+							withdrawal = inputValidDouble(scanner);
+						}
+						while (!activeAccount.withdraw(withdrawal));
+						System.out.println("Your account has $" + activeAccount.getBalance() + " remaining.");
 					} else if (input.equals("8")) {
-						System.out.println("How much money would you like to deposit?");
-						double deposit = inputValidDouble(scanner);
-						activeAccount.deposit(deposit);
+						double deposit;
+						do  {
+							System.out.println("How much money would you like to deposit?");
+							deposit = inputValidDouble(scanner);
+						}
+						while (!activeAccount.deposit(deposit));
+						System.out.println("Your account now has $" + activeAccount.getBalance() + ".");
+					} else if (input.equals("9")) {
+						System.out.println("Your account has $" + activeAccount.getBalance() + " total.");
 					} else {
 						System.out.println("Returning to menu...\n");
 						break;
