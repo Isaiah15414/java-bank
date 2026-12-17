@@ -27,7 +27,7 @@ public class CertificateOfDeposit extends SavingsAccount {
 		// Set time in intervals of the term length to accurately track valid withdrawals
 		setTime(getTime() % termLength);
 		if (months >= termLength) {
-			// Withdrawals automatically reset in superclass
+			// Withdrawals automatically reset to 0 in superclass
 			System.out.println("Your CD term has renewed. You can withdraw money.");
 		} else {
 			setWithdrawals(currentWithdrawals);
