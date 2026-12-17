@@ -6,8 +6,8 @@ public interface AccountInterface {
 	int getTime();
 	double getBalance();
 	
-	double deposit(double value, double total);
-	double deposit(int pin, double value, double total);
-	double deposit(String check, double total);
-	double withdraw(double value, double total);
+	double deposit(double value);
+	double deposit(int pin, double value);
+	double deposit(String checkFile);
+	double withdraw(double value);
 }

@@ -47,6 +47,28 @@ public class Bank {
 		}
 	}
 	
+	public Account getAccount(int pin, String type) {
+		for (Account account : accounts) {
+			if (account.getPin() == pin) {
+				switch (type) {
+				case "checking":
+					if (account.getClass() == CheckingAccount.class) {
+						return account;
+					}
+				case "savings":
+					if (account.getClass() == SavingsAccount.class) {
+						return account;
+					}
+				case "cd":
+					if (account.getClass() == CertificateOfDeposit.class) {
+						return account;
+					}
+				}
+			}
+		}
+		return null;
+ 	}
+	
 	public String toString() {
 		String string = "————— Bank —————";
 		for (Account account : accounts) {
